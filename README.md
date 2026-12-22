@@ -67,21 +67,25 @@ flowchart LR
 
 ---
 
-## 🖼️ Aperçu de l'application
+## 🎬 Démo vidéo & Aperçu de l'application
 
-| Tableau de bord & KPI | Plan de cabine interactif (A320neo) |
-| :---: | :---: |
-| ![Tableau de bord](captures/04_tableau_de_bord.png) | ![Plan de cabine A320](captures/06_plan_cabine_a320.png) |
+> 📹 **Vidéo de démonstration HD (1280×720)** disponible dans [`captures/demo-voyaci.webm`](captures/demo-voyaci.webm) : connexion réseau, tableau de bord, recherche de vols, plan de cabine interactif, optimisation des pilotes et simulation de panne d'agence en direct.
 
-| Optimisation du planning pilotes | Supervision réseau & simulation de panne |
+### Interface Web (Next.js 15 · React 19 · TypeScript)
+
+| Connexion & état temps réel du réseau TCP | Optimisation des équipages (Backtracking + Équité) |
 | :---: | :---: |
-| ![Résultat planification](captures/24_planification_resultat.png) | ![Panne réseau](captures/28_reseau_panne.png) |
+| ![Connexion Web](captures/web_01_connexion.png) | ![Optimisation Web](captures/web_04_optimisation.png) |
+
+| Supervision réseau & simulation de panne | Plan de cabine interactif (A320neo — Client Desktop) |
+| :---: | :---: |
+| ![Supervision panne Web](captures/web_05_supervision_panne.png) | ![Plan de cabine A320](captures/06_plan_cabine_a320.png) |
 
 | Mode dégradé sur le plan de cabine | Moniteur serveur temps réel |
 | :---: | :---: |
 | ![Cabine mode dégradé](captures/29_cabine_mode_degrade.png) | ![Moniteur serveur](captures/01_moniteur_serveur.png) |
 
-> Plus de captures disponibles dans [`captures/`](captures/) (29 écrans) et l'ensemble des diagrammes UML (23 fichiers PlantUML) dans [`uml/`](uml/).
+> Plus de captures disponibles dans [`captures/`](captures/) (Web + Desktop Swing) et l'ensemble des diagrammes UML (23 fichiers PlantUML) dans [`uml/`](uml/).
 
 ---
 
