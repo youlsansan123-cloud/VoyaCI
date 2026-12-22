@@ -428,8 +428,13 @@ public class PasserelleHttp {
     }
 
     public static void main(String[] args) throws IOException {
-        int portHttp = args.length > 0 ? Integer.parseInt(args[0]) : 8080;
-        PasserelleHttp passerelle = new PasserelleHttp(new File("donnees"));
+        String envPort = System.getenv("PORT");
+        int portHttp = args.length > 0
+                ? Integer.parseInt(args[0])
+                : (envPort != null && !envPort.isBlank() ? Integer.parseInt(envPort.trim()) : 8080);
+        String envDataDir = System.getenv("VOYACI_DATA_DIR");
+        File dossier = (envDataDir != null && !envDataDir.isBlank()) ? new File(envDataDir) : new File("donnees");
+        PasserelleHttp passerelle = new PasserelleHttp(dossier);
         passerelle.demarrerServeurs();
         passerelle.demarrerHttp(portHttp);
         Runtime.getRuntime().addShutdownHook(new Thread(passerelle::arreterTout));

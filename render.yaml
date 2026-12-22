@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: voyaci-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/agences
+    envVars:
+      - key: VOYACI_DATA_DIR
+        value: /app/donnees

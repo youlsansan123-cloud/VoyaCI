@@ -13,13 +13,25 @@ import type {
   TableauDeBord,
   Vol,
 } from "./types";
+import { handleDemoRequest } from "./demoEngine";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
+const ENV_API = process.env.NEXT_PUBLIC_API_URL;
+const BASE = ENV_API || "http://localhost:8080/api";
+
+function shouldUseCloudDemo(): boolean {
+  if (ENV_API) return false;
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  return host !== "localhost" && host !== "127.0.0.1";
+}
 
 async function req<T>(
   path: string,
   options: { method?: string; token?: string; body?: unknown } = {}
 ): Promise<ApiEnvelope<T>> {
+  if (shouldUseCloudDemo()) {
+    return handleDemoRequest<T>(path, options);
+  }
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };

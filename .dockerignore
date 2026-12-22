@@ -1,0 +1,16 @@
+.git/
+.qodo/
+web/
+captures/
+docs/
+uml/
+tests/
+classes/
+classes-tests/
+donnees/
+donnees-tests/
+*.bat
+*.sh
+*.txt
+*.log
+README.md
