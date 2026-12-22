@@ -1,0 +1,46 @@
+@startuml
+!include style.iuml
+start
+:Choisir un vol;
+:Afficher le plan de cabine consolidé;
+:Cliquer sur une place;
+if (Place occupée ?) then (oui)
+  :Demander une authentification;
+  if (Agent ou auteur de la réservation ?) then (oui)
+    :Afficher la fiche du passager;
+  else (non)
+    :Message « Accès refusé »;
+  endif
+  stop
+elseif (Agence propriétaire hors ligne ?) then (oui)
+  :Informer : siège indisponible;
+  stop
+else (libre)
+  :Ouvrir le formulaire de réservation;
+  :Saisir les données du passager;
+  if (Champs valides ?) then (non)
+    :Afficher l'erreur dans le formulaire;
+    stop
+  else (oui)
+  endif
+  if (Siège géré localement ?) then (oui)
+    :Verrou en écriture;
+    if (Siège toujours libre ?) then (oui)
+      :Enregistrer la réservation (JDBC);
+    else (non)
+      :Refuser : conflit;
+      stop
+    endif
+  else (non)
+    :Relayer à l'agence propriétaire;
+    if (Agence joignable ?) then (oui)
+      :L'agence propriétaire enregistre;
+    else (non)
+      :Refuser : agence indisponible;
+      stop
+    endif
+  endif
+  :Rafraîchir le plan (place en rouge);
+endif
+stop
+@enduml

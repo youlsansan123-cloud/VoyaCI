@@ -1,0 +1,32 @@
+[13:25:24] [PLT] INFO  Base vide : chargement du jeu de données initial
+[13:25:28] [COC] INFO  Base vide : chargement du jeu de données initial
+[13:25:32] [YAM] INFO  Base vide : chargement du jeu de données initial
+Persistance utilisée : JDBC — jdbc:sqlite:donnees-tests\agence-plt.db
+-----+----------------------------------------------------------------+----------------------------
+OK   | T01 Connexion avec un mot de passe erroné                      | refusée
+OK   | T02 Connexion agent (Plateau)                                  | Bienvenue Aya KOUASSI
+OK   | T03 Liste des vols consolidée                                  | 13 vols
+OK   | T04 Occupation consolidée VC501 (3 agences)                    | 162 sièges décrits
+OK   | T05 Création d'une réservation locale (1A)                     | Réservation R-PLT-0458 enregistrée (siège 1A).
+OK   | T06 Refus de la double réservation du même siège               | Le siège 1A du vol VC501 vient d'être réservé par un autre poste.
+OK   | T07 Refus d'un siège inexistant                                | Le siège 99Z n'existe pas sur un A320neo.
+OK   | T08 Validation de l'adresse e-mail                             | L'adresse e-mail « pas-un-mail » n'est pas valide.
+OK   | T09 Réservation relayée vers Yamoussoukro (20B)                | Réservation R-YAM-0500 enregistrée (siège 20B).
+OK   | T10 Modification d'une réservation                             | Réservation R-PLT-0458 modifiée.
+OK   | T11 Infos passager : mot de passe faux refusé                  | Authentification échouée : identifiant ou mot de passe incorrect.
+OK   | T12 Infos passager : agent authentifié autorisé                | Test KOUASSI-MODIFIÉ
+OK   | T13 Infos passager : autre client refusé                       | Accès refusé : cette place a été réservée par une autre personne. Seul le personnel de l'agence peut consulter ces informations.
+OK   | T14 Infos passager : pilote refusé                             | Accès refusé : les pilotes ne peuvent pas consulter les données des passagers.
+OK   | T15 20 réservations simultanées du siège 1C                    | 1 succès / 19 refus en 27 ms
+OK   | T16 Recherche distribuée (Cocody → Plateau, Affaires)          | siège 1K trouvé chez PLT
+OK   | T17 Plans de vol depuis une agence non coordinatrice (relais)  | 13 plans
+OK   | T18 Optimisation N=13 vols / P=10 pilotes                      | 13 vols couverts, σ=7.64 h, 14 nœuds, 19 ms
+OK   | T19 Indisponibilités des 3 agences prises en compte            | 4 indisponibilités, agences : [PLT (locale), COC, YAM]
+OK   | T20 Contrainte : P003 (congé 15-16/12) non affectée ces jours-là | vérifié sur les vols du 15/12
+OK   | T21 Panne de Yamoussoukro : mode dégradé                       | 54 sièges marqués « hors ligne »
+OK   | T22 Réservation d'un siège d'une agence en panne refusée proprement | L'agence Agence Yamoussoukro est indisponible : impossible de réserver ce siège pour l'instant.
+OK   | T23 Les opérations locales continuent pendant la panne         | 459 réservations locales
+OK   | T24 Suppression d'une réservation                              | Réservation R-PLT-0458 supprimée.
+OK   | T25 Un client ne peut pas lancer la planification              | Accès refusé pour le rôle « Client de l'agence ».
+-----+----------------------------------------------------------------+----------------------------
+Bilan : 25 réussis, 0 échoués

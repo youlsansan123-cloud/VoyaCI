@@ -1,0 +1,36 @@
+@startuml
+!include style.iuml
+left to right direction
+actor "Personnel" as Agent
+actor "Client" as Client
+Client <|-- Agent
+rectangle "Gestion des réservations" {
+  usecase "Consulter le plan\nde cabine" as P
+  usecase "Sélectionner\nune place" as S
+  usecase "Créer une\nréservation" as C
+  usecase "Modifier une\nréservation" as M
+  usecase "Supprimer une\nréservation" as D
+  usecase "Voir les données\ndu passager" as V
+  usecase "S'authentifier à\nnouveau (accès restreint)" as A
+  usecase "Vérifier la disponibilité\n(verrou en écriture)" as Ve
+  usecase "Relayer vers l'agence\npropriétaire du siège" as R
+  usecase "Trouver une place\nautomatiquement" as T
+  usecase "Changer de siège" as CS
+}
+Client --> P
+Client --> C
+Client --> M
+Client --> D
+Client --> V
+P <.. S : <<extend>>
+C ..> Ve : <<include>>
+C <.. R : <<extend>>\n[siège géré par\nune autre agence]
+V ..> A : <<include>>
+C <.. T : <<extend>>
+M <.. CS : <<extend>>\n[personnel]
+note right of V
+  Client : uniquement les places
+  qu'il a lui-même réservées.
+  Pilote : toujours refusé.
+end note
+@enduml

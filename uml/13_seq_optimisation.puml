@@ -1,0 +1,33 @@
+@startuml
+!include style.iuml
+autonumber
+actor Personnel as U
+participant "PanneauPlanification" as P
+participant "Serveur PLT\n(coordinatrice)" as PLT
+participant "Serveur COC" as COC
+participant "Serveur YAM" as YAM
+participant "OptimiseurPlanning" as O
+database "Base PLT" as B
+U -> P : « Lancer l'optimisation »
+P -> PLT : OPTIMISER_PLANNING(consulterPartenaires=true)
+note right of P : depuis COC ou YAM, la requête\nest d'abord relayée à PLT
+PLT -> B : indisponibilites() locales
+par collecte auprès des partenaires
+  PLT -> COC : PAIR_INDISPONIBILITES
+  COC --> PLT : liste COC
+  PLT -> YAM : PAIR_INDISPONIBILITES
+  YAM --> PLT : liste YAM
+end
+PLT -> B : vols(), pilotes()
+PLT -> O ** : new OptimiseurPlanning()
+PLT -> O : optimiser(13 vols, 10 pilotes, 5 indispos)
+O -> O : tri MRV (vol le plus contraint d'abord)
+O -> O : backtracking (C1..C5)
+O -> O : amélioration locale de l'équité
+O --> PLT : ResultatPlanning
+PLT --> P : affectations, trace, métriques
+P -> P : tableau + diagramme de Gantt
+U -> P : « Appliquer aux plans de vol »
+P -> PLT : APPLIQUER_PLANNING(resultat)
+PLT -> B : enregistrerPlanDeVol() x 13\n(statut « Proposé à l'équipage »)
+@enduml

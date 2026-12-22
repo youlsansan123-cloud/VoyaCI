@@ -1,0 +1,39 @@
+@startuml
+!include style.iuml
+hide empty fields
+package "ci.esatic.agence.serveur.donnees" {
+  interface Depot {
+    + vols() / vol(code)
+    + reservations() / reservationDuSiege(...)
+    + insererReservation(r) / modifierReservation(r)
+    + supprimerReservation(id)
+    + prochainIdentifiant(prefixe)
+    + utilisateur(login) / pilotes()
+    + indisponibilites() / planDeVol(code) ...
+  }
+  class DepotJdbc {
+    - cnx : Connection
+  }
+  class DepotFichier {
+    - fichier : File
+  }
+  class FabriqueDepot {
+    + {static} ouvrir(id, dossier) : Depot
+  }
+  class DonneesInitiales {
+    + {static} peupler(depot, id, reseau)
+  }
+}
+
+Depot <|.. DepotJdbc
+Depot <|.. DepotFichier
+FabriqueDepot ..> Depot : crée
+FabriqueDepot ..> DepotJdbc : si org.sqlite.JDBC présent
+FabriqueDepot ..> DepotFichier : sinon (mode dégradé)
+DonneesInitiales ..> Depot : peuple
+note right of DepotJdbc
+  Une connexion partagée, méthodes
+  synchronized, requêtes préparées,
+  transactions (compteur, plan de vol)
+end note
+@enduml

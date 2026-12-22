@@ -1,0 +1,35 @@
+@startuml
+!include style.iuml
+autonumber
+actor Utilisateur as U
+participant "FenetreConnexion" as F
+participant "ConnexionServeur" as C
+participant "GestionnaireClient\n(thread du pool)" as G
+participant "Dispatcheur" as D
+participant "ServiceAuthentification" as A
+database "Depot (JDBC)" as B
+U -> F : saisit agence, identifiant, mot de passe
+F -> C ** : new ConnexionServeur(agence)
+F -> C : connecter(login, mdp)  [SwingWorker]
+C -> G : Socket + Requete(CONNEXION)
+G -> D : traiter(requete)
+D -> A : verifier(login, mdp)
+A -> B : utilisateur(login)
+B --> A : Utilisateur (empreinte, sel)
+A -> A : SHA-256(sel + mdp) == empreinte ?
+alt identifiants corrects
+  A --> D : Utilisateur
+  D -> A : ouvrir(u, adresse)
+  A --> D : Session (jeton UUID)
+  D --> G : Reponse.ok(jeton, utilisateur, réseau)
+  G --> C : Reponse
+  C --> F : succès
+  F -> F : ouvre FenetrePrincipale\n(menu selon le rôle)
+else identifiants incorrects
+  A --> D : null
+  D --> G : Reponse.erreur("Identifiant ou mot de passe incorrect")
+  G --> C : Reponse
+  C --> F : échec
+  F -> U : message d'erreur
+end
+@enduml

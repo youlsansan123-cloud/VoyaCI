@@ -1,0 +1,92 @@
+@startuml
+!include style.iuml
+hide circle
+hide empty methods
+skinparam linetype ortho
+entity "vol" as vol {
+  * code : VARCHAR(10) <<PK>>
+  --
+  origine : CHAR(3)
+  destination : CHAR(3)
+  depart : TIMESTAMP
+  arrivee : TIMESTAMP
+  type_avion : VARCHAR(12)
+  prix_eco : DOUBLE
+  prix_affaires : DOUBLE
+  statut : VARCHAR(20)
+}
+entity "reservation" as res {
+  * id : VARCHAR(16) <<PK>>
+  --
+  code_vol : VARCHAR(10) <<FK>>
+  siege : VARCHAR(4)
+  nom, prenom : VARCHAR(60)
+  passeport : VARCHAR(20)
+  nationalite : VARCHAR(40)
+  email : VARCHAR(80)
+  telephone : VARCHAR(20)
+  classe : VARCHAR(20)
+  prix : DOUBLE
+  date_creation : TIMESTAMP
+  date_modification : TIMESTAMP
+  agence : CHAR(3)
+  cree_par : VARCHAR(40)
+  statut : VARCHAR(20)
+  ..
+  UNIQUE (code_vol, siege)
+}
+entity "utilisateur" as u {
+  * login : VARCHAR(40) <<PK>>
+  --
+  nom_complet : VARCHAR(80)
+  role : VARCHAR(10)
+  agence : CHAR(3)
+  matricule_pilote : VARCHAR(8)
+  email : VARCHAR(80)
+  empreinte_mdp : CHAR(64)
+  sel : CHAR(32)
+}
+entity "pilote" as p {
+  * matricule : VARCHAR(8) <<PK>>
+  --
+  nom, prenom : VARCHAR(60)
+  grade : CHAR(3)
+  qualifications : VARCHAR(80)
+  heures_vol : INTEGER
+}
+entity "indisponibilite" as i {
+  * id : VARCHAR(16) <<PK>>
+  --
+  matricule : VARCHAR(8) <<FK>>
+  debut : DATE
+  fin : DATE
+  motif : VARCHAR(120)
+  agence : CHAR(3)
+}
+entity "plan_de_vol" as pv {
+  * code_vol : VARCHAR(10) <<PK, FK>>
+  --
+  commandant : VARCHAR(8)
+  copilote : VARCHAR(8)
+  route : TEXT
+  niveau_vol : INTEGER
+  distance_km : INTEGER
+  duree_min : INTEGER
+  carburant_kg : INTEGER
+  statut : VARCHAR(40)
+  remarques : TEXT
+  date_maj : TIMESTAMP
+}
+entity "compteur" as c {
+  * prefixe : VARCHAR(10) <<PK>>
+  --
+  valeur : INTEGER
+}
+vol ||--o{ res
+vol ||--o| pv
+p ||--o{ i
+p |o--o{ pv : commandant
+p |o--o{ pv : copilote
+u |o--o| p
+u ||--o{ res : cree_par
+@enduml

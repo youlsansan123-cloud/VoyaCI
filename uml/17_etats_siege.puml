@@ -1,0 +1,16 @@
+@startuml
+!include style.iuml
+hide empty description
+[*] --> Libre
+Libre --> Occupe : réservation confirmée\n[verrou obtenu, siège libre]
+Occupe --> Occupe : modification des données\ndu passager
+Occupe --> Libre : suppression de la réservation
+Occupe --> Libre : changement de siège\n(ancien siège)
+Libre --> HorsLigne : agence propriétaire\ninjoignable
+Occupe --> HorsLigne : agence propriétaire\ninjoignable
+HorsLigne --> Libre : agence de nouveau\njoignable [pas de réservation]
+HorsLigne --> Occupe : agence de nouveau\njoignable [réservation]
+state "Libre (vert / or)" as Libre
+state "Occupée (rouge, ou bleu\npour sa propre réservation)" as Occupe
+state "Hors ligne (gris)" as HorsLigne
+@enduml

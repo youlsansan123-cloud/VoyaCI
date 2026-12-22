@@ -1,0 +1,15 @@
+@startuml
+!include style.iuml
+hide empty description
+state "Brouillon" as B
+state "Proposé à l'équipage" as P
+state "Accepté par le commandant" as A
+[*] --> B : génération automatique\n(route, FL, carburant)
+B --> B : modification du niveau de vol
+B --> P : affectation CDB + copilote\n(manuelle ou par l'optimiseur)
+P --> P : nouvelle affectation /\nmodification
+P --> B : équipage retiré
+P --> A : le commandant affecté accepte
+A --> P : le personnel modifie le plan
+A --> [*] : vol réalisé
+@enduml

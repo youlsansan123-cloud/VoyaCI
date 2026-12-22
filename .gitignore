@@ -1,0 +1,13 @@
+/classes/
+/classes-tests/
+/donnees/
+/donnees-tests/
+/web/node_modules/
+/web/.next/
+*.db
+*.dat
+sources.txt
+.idea/
+.vscode/
+*.iml
+push-github.log

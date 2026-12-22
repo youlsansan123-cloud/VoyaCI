@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+node "Poste client\n(Windows / Linux, JRE 17+)" as P1 {
+  artifact "ApplicationClient\n(classes)" as A1
+}
+node "Poste client" as P2 {
+  artifact "ApplicationClient" as A2
+}
+node "Serveur Agence Plateau\nport 5001 — coordinatrice" as S1 {
+  artifact "ServeurAgence PLT" as SA1
+  database "agence-plt.db" as D1
+}
+node "Serveur Agence Cocody\nport 5002" as S2 {
+  artifact "ServeurAgence COC" as SA2
+  database "agence-coc.db" as D2
+}
+node "Serveur Agence Yamoussoukro\nport 5003" as S3 {
+  artifact "ServeurAgence YAM" as SA3
+  database "agence-yam.db" as D3
+}
+P1 --> S1 : TCP / sockets\n(objets sérialisés)
+P2 --> S2 : TCP
+SA1 -- D1 : JDBC
+SA2 -- D2 : JDBC
+SA3 -- D3 : JDBC
+S1 <--> S2 : TCP inter-agences
+S2 <--> S3 : TCP inter-agences
+S1 <--> S3 : TCP inter-agences
+@enduml

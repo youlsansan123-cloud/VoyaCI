@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+start
+:Collecter vols, pilotes\net indisponibilités (3 agences);
+:Calculer pour chaque vol le nombre\nd'équipages compatibles (C1, C3);
+:Trier les vols : le plus contraint d'abord (MRV);
+:i ← 0 ; meilleur ← aucun;
+repeat
+  if (i = N ?) then (oui)
+    :Mémoriser la solution si elle couvre\nplus de vols que la meilleure;
+  else (non)
+    :Lister les CDB et copilotes compatibles\n(C1 à C5) triés par charge croissante;
+    if (Un couple (CDB, copilote) reste à essayer ?) then (oui)
+      :Affecter le couple et passer au vol i+1;
+    else (non)
+      :Laisser le vol i non couvert\n(si cela peut encore améliorer le meilleur);
+      :Retour arrière;
+    endif
+  endif
+repeat while (Solution complète non trouvée\net limite de nœuds non atteinte ?) is (oui)
+->non;
+:Reconstruire la meilleure solution;
+repeat
+  :Pour chaque affectation, essayer un pilote\nmoins chargé (contraintes respectées);
+repeat while (L'écart-type des heures diminue ?) is (oui)
+->non;
+:Renvoyer affectations, vols non couverts,\nheures par pilote, écart-type, trace;
+stop
+@enduml

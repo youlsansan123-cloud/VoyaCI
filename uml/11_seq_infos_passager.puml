@@ -1,0 +1,35 @@
+@startuml
+!include style.iuml
+autonumber
+actor Utilisateur as U
+participant "PanneauCabine" as P
+participant "DialogueAuthentification" as A
+participant "Serveur (Dispatcheur)" as D
+participant "ServiceAuthentification" as Au
+participant "ServiceReservation" as S
+U -> P : clic sur une place occupée (rouge)
+P -> A ** : demande d'authentification
+U -> A : identifiant + mot de passe
+A --> P : valide
+P -> D : INFOS_PASSAGER(vol, siège, login, mdp)
+D -> Au : verifier(login, mdp)
+alt identifiants invalides
+  Au --> D : null
+  D --> P : erreur « Authentification échouée »
+else identifiants valides
+  Au --> D : Utilisateur u
+  D -> S : infosPassager(vol, siège, u)
+  alt u.role = PILOTE
+    S --> D : SecurityException
+    D --> P : « Accès refusé »
+  else u.role = CLIENT et u ≠ auteur de la réservation
+    S --> D : SecurityException
+    D --> P : « Accès refusé : réservée par une autre personne »
+  else u.role = AGENT ou auteur
+    S -> S : journal : consultation tracée
+    S --> D : Reservation
+    D --> P : Reponse.ok(reservation)
+    P -> U : DialogueInfoPassager
+  end
+end
+@enduml

@@ -1,0 +1,139 @@
+@startuml
+!include style.iuml
+hide empty methods
+package "ci.esatic.agence.commun" {
+  enum Role {
+    AGENT
+    CLIENT
+    PILOTE
+  }
+  class Utilisateur {
+    - login : String
+    - nomComplet : String
+    - role : Role
+    - agence : String
+    - matriculePilote : String
+    - email : String
+    - <<transient>> empreinteMdp : String
+    - <<transient>> sel : String
+    + versionPublique() : Utilisateur
+  }
+  class Aeroport {
+    - code : String
+    - ville : String
+    - pays : String
+    - latitude : double
+    - longitude : double
+    + {static} parCode(code) : Aeroport
+  }
+  class Vol {
+    - code : String
+    - depart : LocalDateTime
+    - arrivee : LocalDateTime
+    - typeAvion : String
+    - prixEco : double
+    - prixAffaires : double
+    - statut : String
+    - placesTotales : int
+    - placesOccupees : int
+    + dureeMinutes() : long
+    + configuration() : ConfigurationCabine
+    + prixPour(classe) : double
+  }
+  class ConfigurationCabine {
+    - typeAvion : String
+    - rangsAffaires : int
+    - rangsEco : int
+    - dispositionAffaires : String
+    - dispositionEco : String
+    - vitesseCroisiereKmh : int
+    - consommationKgH : int
+    + {static} pour(type) : ConfigurationCabine
+    + tousLesSieges() : List<String>
+    + classeDuRang(rang) : String
+    + estHublot(siege) : boolean
+    + estCouloir(siege) : boolean
+  }
+  class Reservation {
+    - id : String
+    - siege : String
+    - nom, prenom : String
+    - passeport : String
+    - nationalite : String
+    - email, telephone : String
+    - classe : String
+    - prix : double
+    - dateCreation : LocalDateTime
+    - dateModification : LocalDateTime
+    - agence : String
+    - creePar : String
+    - statut : String
+  }
+  class OccupationSiege {
+    - siege : String
+    - etat : Etat
+    - agenceProprietaire : String
+    - classe : String
+    - reserveParMoi : boolean
+  }
+  enum Etat {
+    LIBRE
+    OCCUPE
+    HORS_LIGNE
+  }
+  class Pilote {
+    - matricule : String
+    - nom, prenom : String
+    - grade : String
+    - qualifications : Set<String>
+    - heuresVolTotal : int
+    + estCommandant() : boolean
+    + qualifiePour(type) : boolean
+  }
+  class Indisponibilite {
+    - id : String
+    - debut : LocalDate
+    - fin : LocalDate
+    - motif : String
+    - agence : String
+    + couvre(date) : boolean
+  }
+  class PlanDeVol {
+    - niveauVol : int
+    - distanceKm : int
+    - dureeMinutes : int
+    - carburantKg : int
+    - statut : String
+    - remarques : String
+    - dateMaj : LocalDateTime
+  }
+  class PointRoute {
+    - nom : String
+    - latitude : double
+    - longitude : double
+    - aeroport : boolean
+  }
+  class AgenceInfo {
+    - id : String
+    - nom : String
+    - hote : String
+    - port : int
+    - enLigne : boolean
+    - latenceMs : long
+  }
+}
+Utilisateur --> "1" Role
+Utilisateur "0..1" -- "0..1" Pilote : compte >
+Vol "*" --> "1" Aeroport : origine
+Vol "*" --> "1" Aeroport : destination
+Vol ..> ConfigurationCabine : <<use>>
+Reservation "*" --> "1" Vol : porte sur >
+Reservation "*" --> "1" Utilisateur : creePar >
+Reservation "*" --> "1" AgenceInfo : stockée dans >
+OccupationSiege --> Etat
+PlanDeVol "0..1" --> "1" Vol
+PlanDeVol "*" --> "0..1" Pilote : commandant
+PlanDeVol "*" --> "0..1" Pilote : copilote
+PlanDeVol *-- "2..*" PointRoute : route
+Indisponibilite "*" --> "1" Pilote
+@enduml

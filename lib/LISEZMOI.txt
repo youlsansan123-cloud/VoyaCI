@@ -1,0 +1,1 @@
+Déposer ici sqlite-jdbc-3.46.x.jar (org.xerial:sqlite-jdbc, Maven Central).

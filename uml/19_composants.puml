@@ -1,0 +1,32 @@
+@startuml
+!include style.iuml
+component "Poste client Swing" as CL {
+  [Écrans (JPanel)] as E
+  [PanneauCabine (Java2D)] as PC
+  [ConnexionServeur] as CS
+}
+component "Serveur d'agence" as SV {
+  [Écoute TCP + pool de threads] as L
+  [Dispatcheur] as D
+  [Services métier] as SM
+  [OptimiseurPlanning] as O
+  [ReseauAgences] as R
+  [Couche DAO (Depot)] as DAO
+}
+database "SQLite\n(agence-xxx.db)" as DB
+interface "Protocole objet\n(Requete / Reponse)" as P
+interface "JDBC" as J
+interface "Protocole inter-agences\n(PAIR_*, clé réseau)" as PI
+E --> PC
+E --> CS
+CS --( P
+P - L
+L --> D
+D --> SM
+D --> O
+SM --> R
+SM --> DAO
+DAO --( J
+J - DB
+R --( PI
+@enduml

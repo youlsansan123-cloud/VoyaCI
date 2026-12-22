@@ -1,0 +1,82 @@
+@startuml
+!include style.iuml
+left to right direction
+hide empty fields
+package "ci.esatic.agence.serveur" {
+  class ServeurAgence {
+    - pool : ExecutorService
+    - ecoute : ServerSocket
+    + demarrer()
+    + arreter()
+    + {static} main(args)
+  }
+  class GestionnaireClient <<Runnable>> {
+    + run()
+  }
+  class Dispatcheur {
+    + traiter(Requete, adresse) : Reponse
+    - traiterClient(...) : Reponse
+    - traiterPair(...) : Reponse
+  }
+  class ServiceAuthentification {
+    - sessions : ConcurrentHashMap
+    + verifier(login, mdp) : Utilisateur
+    + ouvrir(u, adresse) : Session
+    + {static} empreinte(mdp, sel) : String
+  }
+  class ServiceReservation {
+    - verrou : ReentrantReadWriteLock
+    + occupationConsolidee(vol, login)
+    + creer(Requete, Session) : Reservation
+    + creerLocal(...) : Reservation
+    + modifier(...) / supprimer(...)
+    + infosPassager(vol, siege, u)
+    + chercherPlace(vol, classe, pref)
+  }
+  class ServicePlanDeVol {
+    + generer(Vol) : PlanDeVol
+    + {static} distanceKm(...) : double
+    + {static} recalculer(plan, cfg, FL)
+    + mettreAJour(...) : PlanDeVol
+    + accepter(vol, Session)
+  }
+  class OptimiseurPlanning {
+    - LIMITE_NOEUDS : long
+    + optimiser(vols, pilotes, indispos) : ResultatPlanning
+    - rechercher(i, nonCouverts) : boolean
+    - ameliorerEquite() : int
+  }
+  class ReseauAgences {
+    - etats : Map<String, AgenceInfo>
+    + envoyer(idAgence, Requete) : Reponse
+    + partenaires() : List<AgenceInfo>
+    + coordinatrice() : String
+    + demarrerBattement()
+  }
+  class Partition {
+    + {static} proprietaire(siege, cfg, reseau) : String
+  }
+  class Journal {
+    + info(msg) / alerte(msg) / erreur(msg)
+    + abonner(Consumer)
+  }
+  class MoniteurServeur <<JFrame>>
+}
+ServeurAgence +-- GestionnaireClient
+ServeurAgence *-- Dispatcheur
+ServeurAgence *-- ServiceAuthentification
+ServeurAgence *-- ServiceReservation
+ServeurAgence *-- ServicePlanDeVol
+ServeurAgence *-- ReseauAgences
+ServeurAgence *-- Journal
+GestionnaireClient ..> Dispatcheur
+Dispatcheur ..> OptimiseurPlanning : crée
+ServiceReservation --> ReseauAgences
+ServiceReservation ..> Partition
+MoniteurServeur --> ServeurAgence
+interface Depot <<serveur.donnees>>
+ServeurAgence --> Depot
+ServiceReservation --> Depot
+ServicePlanDeVol --> Depot
+ServiceAuthentification --> Depot
+@enduml

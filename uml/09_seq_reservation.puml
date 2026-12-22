@@ -1,0 +1,40 @@
+@startuml
+!include style.iuml
+autonumber
+actor "Client / Personnel" as U
+participant "PanneauPlanCabine" as P
+participant "DialogueReservation" as R
+participant "ConnexionServeur" as C
+participant "Dispatcheur" as D
+participant "ServiceReservation" as S
+database "Depot" as B
+U -> P : clic sur une place libre
+P -> P : sélection + détail du siège
+U -> P : « Réserver ce siège »
+P -> R ** : new DialogueReservation(vol, siège)
+U -> R : saisit les données du passager
+R -> R : validation des champs obligatoires
+R -> C : envoyer(CREER_RESERVATION)
+C -> D : Requete sérialisée (socket)
+D -> S : creer(requete, session)
+S -> S : valider (e-mail, champs, siège existant)
+S -> S : proprietaire(siège) == agence locale
+S -> S : verrou.writeLock().lock()
+S -> B : reservationDuSiege(vol, siège)
+alt siège libre
+  B --> S : null
+  S -> B : prochainIdentifiant("R-PLT")
+  S -> B : insererReservation(r)
+  S -> S : writeLock().unlock()
+  S --> D : Reservation
+  D --> C : Reponse.ok("Réservation R-PLT-0459 enregistrée")
+  C --> R : succès
+  R -> P : chargerVol() — la place devient rouge
+else déjà réservé
+  B --> S : Reservation existante
+  S -> S : writeLock().unlock()
+  S --> D : IllegalStateException
+  D --> C : Reponse.erreur("vient d'être réservé par un autre poste")
+  C --> R : échec — message affiché dans le formulaire
+end
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+!include style.iuml
+package "ci.esatic.agence.client" as C {
+}
+package "ci.esatic.agence.commun" as M {
+}
+package "ci.esatic.agence.serveur" as S {
+}
+package "ci.esatic.agence.serveur.donnees" as D {
+}
+package "java.net (sockets)" as N #FFF6E5 {
+}
+package "java.sql (JDBC)" as J #FFF6E5 {
+}
+package "javax.swing / java.awt (Java2D)" as W #FFF6E5 {
+}
+package "java.util.concurrent" as U #FFF6E5 {
+}
+C ..> M : <<import>>
+S ..> M : <<import>>
+S ..> D : <<import>>
+D ..> M : <<import>>
+C ..> N
+S ..> N
+D ..> J
+C ..> W
+S ..> U
+note bottom of M
+  Classes sérialisables échangées
+  sur le réseau : modèle + protocole
+end note
+@enduml

@@ -1,0 +1,77 @@
+@startuml
+!include style.iuml
+hide empty fields
+left to right direction
+package "ci.esatic.agence.client" {
+  class ApplicationClient {
+    + {static} main(args)
+  }
+  class FenetreConnexion <<JFrame>> {
+    + connecter()
+  }
+  class FenetrePrincipale <<JFrame>> {
+    + afficher(cle)
+    + ouvrirCabine(Vol)
+    + majBarreEtat(texte)
+  }
+  interface Ecran {
+    + rafraichir()
+  }
+  class ConnexionServeur {
+    - socket : Socket
+    - jeton : String
+    + connecter(login, mdp) : Reponse
+    + envoyer(Requete) : Reponse
+    + deconnecter()
+  }
+  class Taches {
+    + {static} executer(appel, suite)
+  }
+  class Theme
+  class PanneauTableauDeBord <<JPanel>>
+  class PanneauVols <<JPanel>>
+  class PanneauPlanCabine <<JPanel>> {
+    + chargerVol()
+    + chercherPlace()
+  }
+  class PanneauCabine <<JComponent>> {
+    - echelle : double
+    + charger(Vol, occupation)
+    # paintComponent(Graphics)
+  }
+  class PanneauReservations <<JPanel>>
+  class PanneauPlansDeVol <<JPanel>>
+  class CarteRoute <<JComponent>>
+  class PanneauPlanification <<JPanel>>
+  class PanneauReseau <<JPanel>>
+  class DialogueReservation <<JDialog>>
+  class DialogueAuthentification <<JDialog>>
+  class DialogueInfoPassager <<JDialog>>
+}
+ApplicationClient ..> FenetreConnexion
+FenetreConnexion ..> FenetrePrincipale : crée
+FenetreConnexion ..> ConnexionServeur : crée
+FenetrePrincipale --> ConnexionServeur
+FenetrePrincipale *-- PanneauTableauDeBord
+FenetrePrincipale *-- PanneauVols
+FenetrePrincipale *-- PanneauPlanCabine
+FenetrePrincipale *-- PanneauReservations
+FenetrePrincipale *-- PanneauPlansDeVol
+FenetrePrincipale *-- PanneauPlanification
+FenetrePrincipale *-- PanneauReseau
+Ecran <|.. PanneauTableauDeBord
+Ecran <|.. PanneauVols
+Ecran <|.. PanneauPlanCabine
+Ecran <|.. PanneauReservations
+Ecran <|.. PanneauPlansDeVol
+Ecran <|.. PanneauPlanification
+Ecran <|.. PanneauReseau
+PanneauPlanCabine *-- PanneauCabine
+PanneauPlansDeVol *-- CarteRoute
+PanneauPlanCabine ..> DialogueReservation
+PanneauPlanCabine ..> DialogueAuthentification
+PanneauPlanCabine ..> DialogueInfoPassager
+PanneauReservations ..> DialogueReservation
+PanneauReseau ..> DialogueReservation
+PanneauPlanCabine ..> Taches
+@enduml

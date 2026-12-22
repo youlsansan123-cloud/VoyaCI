@@ -1,0 +1,48 @@
+@startuml
+!include style.iuml
+left to right direction
+actor "Personnel\nde l'agence" as Agent
+actor "Client" as Client
+actor "Pilote" as Pilote
+actor "Agence\npartenaire" as Pair <<système>>
+rectangle "VoyaCI — Agence de voyages distribuée" {
+  usecase "S'authentifier" as UC0
+  usecase "Consulter les vols" as UC1
+  usecase "Consulter le plan de cabine\n(graphique interactif)" as UC2
+  usecase "Créer / modifier /\nsupprimer une réservation" as UC3
+  usecase "Consulter les informations\nd'un passager (accès restreint)" as UC4
+  usecase "Rechercher une place libre\ndans le réseau d'agences" as UC5
+  usecase "Consulter ses réservations" as UC6
+  usecase "Consulter ses plans de vol" as UC7
+  usecase "Accepter un plan de vol" as UC8
+  usecase "Gérer les plans de vol\net les équipages" as UC9
+  usecase "Gérer les indisponibilités\ndes pilotes" as UC10
+  usecase "Optimiser le planning\n(N vols, P pilotes)" as UC11
+  usecase "Superviser le réseau\nd'agences" as UC12
+  usecase "Consulter le tableau de bord" as UC13
+}
+Agent --> UC0
+Agent --> UC1
+Agent --> UC2
+Agent --> UC3
+Agent --> UC4
+Agent --> UC5
+Agent --> UC9
+Agent --> UC10
+Agent --> UC11
+Agent --> UC12
+Agent --> UC13
+Client --> UC0
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Client --> UC6
+Client --> UC5
+Pilote --> UC0
+Pilote --> UC1
+Pilote --> UC7
+Pilote --> UC8
+UC5 --> Pair
+UC11 --> Pair
+UC2 --> Pair
+@enduml

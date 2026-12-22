@@ -1,0 +1,25 @@
+@startuml
+!include style.iuml
+autonumber
+participant "Poste client" as C
+participant "Serveur COC" as COC
+participant "ReseauAgences (COC)" as R
+participant "Serveur PLT" as PLT
+participant "Serveur YAM\n(arrêté)" as YAM #F6D5D5
+C -> COC : OCCUPATION_VOL(VC501)
+COC -> COC : occupationLocale()
+COC -> R : envoyer(PLT, PAIR_OCCUPATION)
+R -> PLT : socket
+PLT --> R : sièges PLT
+COC -> R : envoyer(YAM, PAIR_OCCUPATION)
+R -> YAM : connect(timeout 1,2 s)
+YAM --x R : ConnectException
+R -> R : marquer YAM hors ligne\n+ alerte dans le journal
+R --> COC : null
+COC -> COC : sièges de YAM → état HORS_LIGNE
+COC --> C : vue consolidée (54 sièges gris)
+... toutes les 5 s ...
+R -> YAM : PAIR_PING (battement de cœur)
+YAM --> R : réponse dès le redémarrage
+R -> R : YAM de nouveau en ligne
+@enduml

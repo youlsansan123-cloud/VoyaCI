@@ -1,0 +1,25 @@
+@startuml
+!include style.iuml
+autonumber
+participant "Poste client\n(Cocody)" as C
+participant "Serveur COC" as COC
+participant "Serveur PLT" as PLT
+participant "Serveur YAM" as YAM
+C -> COC : CHERCHER_PLACE_LIBRE(VC311, Affaires, Hublot)
+COC -> COC : chercherLocal() dans le quota COC
+alt place locale trouvée
+  COC --> C : ResultatRecherche(siège, COC, trace)
+else aucune place locale
+  COC -> PLT : PAIR_CHERCHER_PLACE(VC311, Affaires, Hublot)
+  alt PLT a une place
+    PLT --> COC : "1K"
+    COC --> C : ResultatRecherche(1K, PLT, trace)
+  else PLT injoignable ou sans place
+    PLT --> COC : null / délai dépassé
+    COC -> YAM : PAIR_CHERCHER_PLACE(...)
+    YAM --> COC : siège ou null
+    COC --> C : ResultatRecherche(...)
+  end
+end
+C -> C : affiche la trace du protocole\net propose « Réserver cette place »
+@enduml

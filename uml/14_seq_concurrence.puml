@@ -1,0 +1,20 @@
+@startuml
+!include style.iuml
+participant "Poste A\n(thread A)" as A
+participant "Poste B\n(thread B)" as B
+participant "ServiceReservation\n(verrou équitable)" as S
+database Depot as D
+A -> S : creerLocal(VC405, 19F)
+B -> S : creerLocal(VC405, 19F)
+S -> S : A obtient writeLock
+note right of S : B est mis en attente\n(file FIFO du verrou)
+S -> D : reservationDuSiege(19F) = null
+S -> D : insererReservation(A)
+S -> S : A libère writeLock
+S --> A : succès
+S -> S : B obtient writeLock
+S -> D : reservationDuSiege(19F) = réservation A
+S -> S : B libère writeLock
+S --> B : erreur « vient d'être réservé\npar un autre poste »
+note over D : contrainte UNIQUE(code_vol, siege)\nen dernier rempart
+@enduml

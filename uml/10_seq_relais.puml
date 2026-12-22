@@ -1,0 +1,34 @@
+@startuml
+!include style.iuml
+autonumber
+participant "Poste client\n(connecté à PLT)" as C
+box "Agence Plateau (PLT)" #EEF5FC
+participant "Dispatcheur" as D1
+participant "ServiceReservation" as S1
+participant "ReseauAgences" as N1
+end box
+box "Agence Yamoussoukro (YAM)" #EAF7F6
+participant "Dispatcheur" as D3
+participant "ServiceReservation" as S3
+database "Base YAM" as B3
+end box
+C -> D1 : CREER_RESERVATION(VC501, 22A)
+D1 -> S1 : creer(...)
+S1 -> S1 : Partition.proprietaire(22A) = YAM
+S1 -> N1 : envoyer("YAM", PAIR_RESERVER + creePar)
+N1 -> D3 : socket courte (délai 1,2 s / 4 s)\n+ clé réseau
+D3 -> D3 : vérifie la clé réseau
+D3 -> S3 : creerLocal(vol, 22A, creePar)
+S3 -> S3 : writeLock
+S3 -> B3 : insererReservation(R-YAM-0500)
+S3 --> D3 : Reservation
+D3 --> N1 : Reponse.ok(reservation)
+N1 --> S1 : Reponse
+S1 --> D1 : Reservation (agence = YAM)
+D1 --> C : Reponse.ok("Réservation R-YAM-0500 enregistrée")
+note over N1, D3
+  Si YAM ne répond pas : envoyer() renvoie null,
+  l'agence est marquée « hors ligne » et le client
+  reçoit un message d'indisponibilité (mode dégradé).
+end note
+@enduml
