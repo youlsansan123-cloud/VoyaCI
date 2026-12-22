@@ -9,5 +9,7 @@
 sources.txt
 .idea/
 .vscode/
+.qodo/
 *.iml
 push-github.log
+web/tsconfig.tsbuildinfo
