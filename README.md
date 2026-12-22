@@ -7,6 +7,11 @@
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/SQLite-JDBC-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite JDBC" />
   <img src="https://img.shields.io/badge/Tests-25%2F25%20Pass-2EA44F?style=for-the-badge" alt="25/25 Tests" />
+  <a href="https://voya-ci-two.vercel.app"><img src="https://img.shields.io/badge/D%C3%A9mo_Live-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Démo Live Vercel" /></a>
+</p>
+
+<p align="center">
+  <strong>🚀 <a href="https://voya-ci-two.vercel.app">Tester la démo interactive en ligne (Vercel)</a></strong>
 </p>
 
 > **VoyaCI** est une plateforme distribuée de réservation aérienne, de gestion des plans de vol et d'optimisation des équipages reliant **trois agences interconnectées par sockets TCP** (Abidjan Plateau, Cocody et Yamoussoukro). Elle combine un **cœur distribué en Java pur** (zéro framework lourd), une **passerelle HTTP/REST**, une **interface Web Next.js/TypeScript** et un **client lourd Java Swing / Java2D**.
